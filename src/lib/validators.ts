@@ -64,3 +64,33 @@ export const activityCommentSchema = z.object({
   activity_id: z.string().trim().min(1).max(64),
   body: z.string().trim().min(1).max(500)
 });
+
+const skillLabelList = z
+  .array(z.string().trim().min(1).max(64))
+  .min(1, "Add at least one skill.")
+  .max(12, "Use at most 12 skills.");
+
+export const goalWriteSchema = z
+  .object({
+    title: z.string().trim().min(8).max(120),
+    description: z.string().trim().min(12).max(1000),
+    skills_offered: skillLabelList,
+    skills_needed: skillLabelList,
+    work_mode: z.enum(["remote", "local"]),
+    visibility: z.enum(["private", "discoverable"]).default("private")
+  })
+  .superRefine((value, ctx) => {
+    const offered = new Set(value.skills_offered.map((s) => s.toLowerCase()));
+    for (const needed of value.skills_needed) {
+      if (offered.has(needed.toLowerCase())) {
+        ctx.addIssue({
+          code: "custom",
+          message: "A skill cannot be both offered and needed on the same goal.",
+          path: ["skills_needed"]
+        });
+        break;
+      }
+    }
+  });
+
+export const goalUpdateSchema = goalWriteSchema;

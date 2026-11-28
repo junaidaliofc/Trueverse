@@ -10,7 +10,8 @@ const PROTECTED_PREFIXES = [
   "/badges",
   "/community",
   "/activity",
-  "/admin"
+  "/admin",
+  "/goals"
 ];
 
 export async function updateSession(request: NextRequest) {
