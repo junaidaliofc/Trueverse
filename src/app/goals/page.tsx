@@ -19,8 +19,8 @@ export default async function GoalsIndexPage() {
       <div className="mx-auto max-w-2xl space-y-4 py-10">
         <h1 className="font-display text-3xl font-bold tracking-tight">My goals</h1>
         <p className="rounded-2xl bg-amber-50 p-4 text-sm text-amber-900">
-          Unable to load goals. If you just set up development, apply migration{" "}
-          <code className="font-mono">007_goals_core.sql</code> to trueverse-dev first.
+          Unable to load goals. If you just set up development, apply{" "}
+          <code className="font-mono">008_goals_core.sql</code> to trueverse-dev first.
           {error.message ? ` (${error.message})` : ""}
         </p>
         <Button asChild>

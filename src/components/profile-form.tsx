@@ -11,9 +11,6 @@ import { Label } from "@/components/ui/label";
 export function ProfileForm({ profile }: { profile: Profile }) {
   const router = useRouter();
   const [fullName, setFullName] = useState(profile.full_name);
-  const [username, setUsername] = useState(
-    profile.username ?? profile.trueverse_id.replace(/^tv_/, "")
-  );
   const [bio, setBio] = useState(profile.bio);
   const [photoUrl, setPhotoUrl] = useState(profile.photo_url ?? "");
   const [message, setMessage] = useState("");
@@ -31,7 +28,6 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         full_name: fullName,
-        username,
         bio,
         photo_url: photoUrl
       })
@@ -54,7 +50,7 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       <div>
         <h2 className="font-display text-xl font-bold tracking-tight">Edit profile</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Choose a unique username. Name, photo, and bio appear on your Passport.
+          Your display name and photo appear with your account. Goals stay private by default.
         </p>
       </div>
 
@@ -68,23 +64,6 @@ export function ProfileForm({ profile }: { profile: Profile }) {
           minLength={2}
           maxLength={80}
         />
-      </div>
-
-      <div className="space-y-2">
-        <Label htmlFor="username">Username</Label>
-        <Input
-          id="username"
-          value={username}
-          onChange={(event) => setUsername(event.target.value.toLowerCase())}
-          required
-          minLength={3}
-          maxLength={24}
-          pattern="[a-z0-9_]{3,24}"
-          autoComplete="username"
-        />
-        <p className="text-xs text-muted-foreground">
-          Public link: /u/{username || "username"}
-        </p>
       </div>
 
       <div className="space-y-2">
