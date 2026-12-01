@@ -1,4 +1,5 @@
 -- Trueverse 2.0 Slice 1: goals core schema
+-- Prerequisite: public.profiles exists (001) and preferably 007_mvp_profile_compat.sql.
 -- Apply ONLY to trueverse-dev after explicit approval. Do not run against production.
 
 create extension if not exists citext;

@@ -50,6 +50,15 @@ Matching / discovery ranking, ratings or public scores, messaging/chat, payments
 - No fake sample data in member goal screens.
 - Existing auth and marketing surfaces must keep working.
 
+## trueverse-dev migration sequence (Slice 1)
+
+When `001` is already applied and `002`–`006` are **not** approved:
+
+1. `007_mvp_profile_compat.sql` — harden profiles RLS, backfill Auth→profiles, restrict legacy privileged RPCs.
+2. `008_goals_core.sql` — skills/goals/goal_skills/collaboration_preferences with owner-only RLS.
+
+Do not apply `002`–`006` for Create My Goal.
+
 ## Documented conflicts (deferred past Slice 1)
 
 These are intentional Slice 1 choices; resolve in a later slice, not by inventing features now:
